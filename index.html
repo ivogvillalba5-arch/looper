@@ -217,13 +217,15 @@ function sched(){
  if(!T.run)return;
  while(T.s+T.n*T.bd<ctx.currentTime+.12){
   const tm=T.s+T.n*T.bd,cin=tm<T.t0-1e-6;
-  if(S.click||cin)click(tm,T.n%S.beats===0);
+  /* cuenta previa: los clics del último compás antes de entrar a grabar suenan siempre, aunque el Click esté apagado */
+  const pre=!!rec&&S.count&&tm>=rec.t-S.beats*T.bd-1e-6&&tm<rec.t-1e-6;
+  if(S.click||cin||pre)click(tm,T.n%S.beats===0,pre||cin);
   T.n++;
  }
 }
-function click(tm,acc){
+function click(tm,acc,loud){
  const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=acc?1760:1100;
- g.gain.setValueAtTime(.0001,tm);g.gain.exponentialRampToValueAtTime(.4,tm+.002);g.gain.exponentialRampToValueAtTime(.0001,tm+.05);
+ g.gain.setValueAtTime(.0001,tm);g.gain.exponentialRampToValueAtTime(loud?.6:.4,tm+.002);g.gain.exponentialRampToValueAtTime(.0001,tm+.05);
  o.connect(g);g.connect(master);o.start(tm);o.stop(tm+.06);
 }
 function recTrack(i){
