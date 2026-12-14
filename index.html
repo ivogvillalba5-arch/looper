@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d0b14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--disp:"Space Grotesk",system-ui,sans-serif;--bg:#eef1f6;--bg2:#e3e7f0;--panel:#ffffff;--ink:#141824;--mut:#687286;--line:#dfe4ec;--pad:#e8ecf3;--acc:#5b45f0;--acc2:#8b5cf6;--rec:#e5362f;--onacc:#fff;--sh:0 1px 2px rgba(20,24,36,.05),0 6px 20px rgba(20,24,36,.06);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -30,15 +30,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,.wf:focus-visible{
 /* inicio */
 #start{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:28px;background:var(--bg);z-index:5}
 #start .logo{width:80px;height:80px}
-#start h1{margin:0;font:700 50px/1 var(--disp);letter-spacing:-.04em}
+#start h1{margin:0;font:300 54px/1 var(--disp);letter-spacing:-.02em}
 #start p{margin:0;color:var(--mut);max-width:30ch}
 #start .tip{font-size:13px}
-#go{background:var(--acc);color:var(--onacc);font-weight:700;font-size:17px;padding:18px 34px;border-radius:999px;margin-top:6px}
+#go{background:var(--acc);color:var(--onacc);font-weight:500;font-size:17px;padding:18px 34px;border-radius:999px;margin-top:6px}
 #msg{color:var(--rec)!important}
 /* app */
 #app{max-width:520px;margin:0 auto;padding:14px 14px 28px;display:grid;gap:14px}
 .top{display:flex;align-items:center;gap:10px;padding:2px 2px 0}
-.top b{font:700 19px var(--disp);letter-spacing:-.02em}
+.top b{font:400 19px var(--disp);letter-spacing:.01em}
 .meter{flex:1;display:flex;align-items:center;gap:8px;margin-left:8px;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--mut)}
 .meter span{flex:1;height:6px;border-radius:3px;background:var(--pad);overflow:hidden}
 .meter i{display:block;height:100%;background:#3fc287;transform-origin:left;transform:scaleX(0)}
@@ -46,14 +46,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,.wf:focus-visible{
 .metro{padding:12px}
 #ring{display:block;width:min(100%,360px);aspect-ratio:1;margin:4px auto 0}
 #pads{display:flex;gap:8px}
-.pad{--f:0;--c:var(--acc);flex:1;height:88px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:700;color:color-mix(in srgb,var(--mut) calc(100% - var(--f)*100%),#fff);background:color-mix(in srgb,var(--c) calc(var(--f)*100%),var(--pad))}
+.pad{--f:0;--c:var(--acc);flex:1;height:88px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:500;color:color-mix(in srgb,var(--mut) calc(100% - var(--f)*100%),#fff);background:color-mix(in srgb,var(--c) calc(var(--f)*100%),var(--pad))}
 .pad:first-child{--c:var(--rec)}
 .pad.cin{--c:var(--mut)}
 .read{display:flex;justify-content:space-between;align-items:center;margin:12px 4px 2px;color:var(--mut);font-size:13px}
 .read b{color:var(--ink);font-weight:600;font-size:15px}
 .ctl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px}
-.ctl>button{width:52px;height:52px;border-radius:50%;font-size:24px;font-weight:600}
-.bpm{text-align:center;font:700 52px/1 var(--disp);letter-spacing:-.04em}
+.ctl>button{width:52px;height:52px;border-radius:50%;font-size:24px;font-weight:500}
+.bpm{text-align:center;font:300 54px/1 var(--disp);letter-spacing:-.03em}
 .bpm small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--mut);margin-top:4px}
 .row2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row2 select{appearance:none;-webkit-appearance:none;background:var(--pad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:0;border-radius:12px;padding:0 34px 0 14px;min-height:46px;font-weight:600;font-size:14px}
@@ -79,24 +79,24 @@ input[type=range]:disabled{opacity:.4}
 .rb[data-st=rec]::after{background:#fff;border-radius:4px;inset:22px}
 @keyframes pl{to{background:color-mix(in srgb,var(--rec) 55%,var(--pad))}}
 @media(prefers-reduced-motion:reduce){.rb[data-st=arm]{animation:none;background:var(--rec)}}
-.nm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:16px;margin-bottom:6px}
+.nm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:500;font-size:16px;margin-bottom:6px}
 .nm .aj{min-height:28px;min-width:0;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 18%,var(--pad));color:var(--ink)}
 .wf{position:relative;height:46px;background:var(--pad);border-radius:10px;overflow:hidden;cursor:pointer}
 .wf canvas{width:100%;height:100%;display:block}
 .cur{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--ink);opacity:.8}
 .side{display:flex;flex-direction:column;gap:6px}
-.side button{min-height:40px;min-width:40px;width:40px;height:40px;padding:0;font-weight:700;font-size:13px;border-radius:10px}
+.side button{min-height:40px;min-width:40px;width:40px;height:40px;padding:0;font-weight:500;font-size:13px;border-radius:10px}
 .side .m[aria-pressed=true]{background:#e6b02e;color:#141824}
 .side .x:active{background:var(--rec);color:#fff}
 .trk .vol{grid-column:2/-1;--k:var(--c);height:26px}
 /* reproducir */
-.play{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;min-height:62px;border-radius:20px;background:var(--acc);color:var(--onacc);font-weight:700;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
+.play{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;min-height:62px;border-radius:20px;background:var(--acc);color:var(--onacc);font-weight:500;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
 .play.on{background:var(--ink);color:var(--bg)}
 /* editor */
 .ed{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));padding:14px;display:grid;gap:12px}
 .edh{display:flex;justify-content:space-between;align-items:center}
-.edh b{font:700 15px var(--disp)}
-.edh button{padding:0 18px;font-weight:700;background:var(--acc);color:var(--onacc)}
+.edh b{font:500 15px var(--disp)}
+.edh button{padding:0 18px;font-weight:500;background:var(--acc);color:var(--onacc)}
 #lp{width:100%;height:auto;aspect-ratio:640/220;background:var(--pad);border-radius:12px;display:block}
 .edb{display:flex;gap:6px;align-items:center}
 .edb button{flex:1;padding:0 8px;font-size:13px;font-weight:600}
@@ -105,7 +105,7 @@ input[type=range]:disabled{opacity:.4}
 .ed .hint{font-size:12px;color:var(--mut);margin:0;text-align:left}
 /* cuenta regresiva */
 #cd{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;pointer-events:none;z-index:4;background:color-mix(in srgb,var(--bg) 70%,transparent)}
-#cd b{font-family:var(--disp);font-size:min(46vw,280px);font-weight:700;line-height:1;color:var(--rec);letter-spacing:-.06em}
+#cd b{font-family:var(--disp);font-size:min(50vw,300px);font-weight:300;line-height:1;color:var(--rec);letter-spacing:-.06em}
 #cd b.go{font-size:min(26vw,150px)}
 #cd span{font-size:20px;font-weight:600;color:var(--ink);max-width:22ch}
 /* latencia */
@@ -116,10 +116,10 @@ details p{margin:8px 0 0}
 </style>
 </head>
 <body>
-<div id="start"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M18.5 3.5l11-.8 1 15.5-11 .8z" fill="#e8d6a0" stroke="rgba(120,96,40,.35)"/></svg><h1>Looper</h1><p>Grabá guitarra y bajo por capas, siempre en tempo.</p><p class="tip">🎧 Usá auriculares para que el click no entre al micrófono</p><button id="go">Tocá para empezar</button><p id="msg"></p></div>
+<div id="start"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="none" stroke="var(--acc)" stroke-width="4"/><path d="M18.5 3.5l11-.8 1 15.5-11 .8z" fill="#e8d6a0" stroke="rgba(120,96,40,.35)"/></svg><h1>Looper</h1><p>Grabá guitarra y bajo por capas, siempre en tempo.</p><p class="tip">🎧 Usá auriculares para que el click no entre al micrófono</p><button id="go">Tocá para empezar</button><p id="msg"></p></div>
 <div id="cd" hidden aria-live="assertive"><span id="cdt"></span><b id="cdn"></b></div>
 <main id="app" hidden>
-<div class="top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="none" stroke="var(--acc)" stroke-width="7"/><path d="M18.5 3.5l11-.8 1 15.5-11 .8z" fill="#e8d6a0" stroke="rgba(120,96,40,.35)"/></svg><b>Looper</b><div class="meter" title="Nivel de entrada">MIC<span><i id="lvl"></i></span></div></div>
+<div class="top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="none" stroke="var(--acc)" stroke-width="4"/><path d="M18.5 3.5l11-.8 1 15.5-11 .8z" fill="#e8d6a0" stroke="rgba(120,96,40,.35)"/></svg><b>Looper</b><div class="meter" title="Nivel de entrada">MIC<span><i id="lvl"></i></span></div></div>
 <section class="metro card"><canvas id="ring" width="680" height="680" aria-label="Loop en círculo: cada anillo es una pista"></canvas><div id="pads" hidden></div><div class="read"><b id="bar">Detenido</b><span id="tm"></span></div></section>
 <section class="ctl card" id="ctl">
 <button id="bm" aria-label="Bajar tempo">−</button><div class="bpm"><span id="bpm">96</span><small>BPM</small></div><button id="bp" aria-label="Subir tempo">+</button>
@@ -280,9 +280,9 @@ function ring(t,pos){
  // centro
  c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink;
  if(T.run&&(bi>=0||cin)){const beat=cin?Math.floor((t-T.s)/T.bd)%S.beats+1:bi%S.beats+1;
-  c.globalAlpha=.55+.45*(1-f);c.fillStyle=cin?mut:(beat===1?recC:ink);c.font='700 132px "Space Grotesk",system-ui,sans-serif';c.fillText(beat,C,C-6);
-  c.globalAlpha=1;c.fillStyle=mut;c.font='600 22px "Space Grotesk",system-ui,sans-serif';c.fillText(cin?'cuenta':`compás ${Math.floor((bi<0?0:bi)/S.beats)+1} de ${S.bars}`,C,C+70)}
- else{c.font='700 88px "Space Grotesk",system-ui,sans-serif';c.fillText(S.bpm,C,C-10);c.fillStyle=mut;c.font='600 22px "Space Grotesk",system-ui,sans-serif';c.fillText('BPM',C,C+50)}
+  c.globalAlpha=.55+.45*(1-f);c.fillStyle=cin?mut:(beat===1?recC:ink);c.font='300 136px "Space Grotesk",system-ui,sans-serif';c.fillText(beat,C,C-6);
+  c.globalAlpha=1;c.fillStyle=mut;c.font='400 22px "Space Grotesk",system-ui,sans-serif';c.fillText(cin?'cuenta':`compás ${Math.floor((bi<0?0:bi)/S.beats)+1} de ${S.bars}`,C,C+70)}
+ else{c.font='300 92px "Space Grotesk",system-ui,sans-serif';c.fillText(S.bpm,C,C-10);c.fillStyle=mut;c.font='400 22px "Space Grotesk",system-ui,sans-serif';c.fillText('BPM',C,C+50)}
 }
 /* Cuenta regresiva grande antes de grabar */
 let cdKey='';
