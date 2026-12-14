@@ -153,6 +153,8 @@ const T={run:false,s:0,t0:0,n:0,N:0,loopDur:0,bd:0};
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark';
 const tracks=[['Guitarra','#c2410c','#ef6a3a'],['Bajo','#1d6fc2','#3a9bef'],['Guitarra 2','#9a6a00','#e6b02e'],['Extra','#127a4a','#3fc287']].map(([name,lc,dc])=>({name,lc,dc,get color(){return isDark()?this.dc:this.lc},buf:null,src:null,mute:false,vol:1,st:''}));
 let ctx,sr,master,micLat=0,rec=null,lvl=0,lvlS=0,wake=null;
+/* algunos Android informan latencias absurdas: solo se aceptan valores entre 0 y 0,5 s */
+const safe=v=>Number.isFinite(v)&&v>0&&v<=.5?v:0;
 
 function geo(){T.N=Math.round(S.bars*S.beats*60/S.bpm*sr);T.loopDur=T.N/sr;T.bd=T.loopDur/(S.bars*S.beats)}
 const locked=()=>tracks.some(t=>t.buf);
@@ -162,7 +164,7 @@ async function init(){
   ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});sr=ctx.sampleRate;
   const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
   await ctx.resume();
-  micLat=st.getAudioTracks()[0].getSettings().latency||0;
+  micLat=safe(st.getAudioTracks()[0].getSettings().latency);
   const mic=ctx.createMediaStreamSource(st);
   master=ctx.createGain();const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
   const sil=ctx.createGain();sil.gain.value=0;sil.connect(ctx.destination);
@@ -234,7 +236,7 @@ function recTrack(i){
  if(rec)return;
  geo();const fresh=!T.run;if(fresh)start(S.count);
  const m=ctx.currentTime+.15;let b=T.t0;if(!fresh&&m>T.t0)b=T.t0+Math.ceil((m-T.t0)/T.loopDur)*T.loopDur;
- const M=Math.round(.15*sr),lat=Math.max(-M,Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0)+micLat+S.extra/1000)*sr));
+ const M=Math.round(.15*sr),lat=Math.max(-M,Math.round((safe(ctx.baseLatency)+safe(ctx.outputLatency)+micLat+S.extra/1000)*sr));
  rec={tr:t,t:b,start:Math.round(b*sr)-M,base:M+lat,extra:S.extra,buf:new Float32Array(T.N+2*M+Math.max(0,lat))};
 }
 
@@ -411,7 +413,7 @@ document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&ctx)
 function frame(){
  requestAnimationFrame(frame);
  lvlS=Math.max(lvl,lvlS*.88);lvl=0;$('#lvl').style.transform=`scaleX(${Math.min(1,lvlS*1.6)})`;
- const now=ctx.currentTime,t=now-(ctx.outputLatency||ctx.baseLatency||0);
+ const now=ctx.currentTime,t=now-(safe(ctx.outputLatency)||safe(ctx.baseLatency));
  if(T.run&&t>=T.s){
   const bp=(t-T.s)/T.bd,n=Math.floor(bp),f=bp-n,bi=n%S.beats,cin=T.s+n*T.bd<T.t0-1e-6;
   pads.forEach((p,i)=>{p.style.setProperty('--f',i===bi?(1-f).toFixed(2):0);p.classList.toggle('cin',cin)});
