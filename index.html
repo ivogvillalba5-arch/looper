@@ -71,6 +71,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .edb b{flex:2.2;text-align:center;font-size:14px}
 #eds{width:100%;accent-color:var(--acc)}
 .ed .hint{font-size:12px;color:var(--mut);margin:0}
+#cd{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;pointer-events:none;z-index:4;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+#cd b{font-size:min(48vw,280px);font-weight:700;line-height:1;color:var(--rec);letter-spacing:-.05em}
+#cd b.go{font-size:min(26vw,150px)}
+#cd span{font-size:20px;font-weight:600;color:var(--ink);max-width:22ch}
 details{color:var(--mut);font-size:13px}
 details label{display:block;margin-top:8px}
 details input{width:100%;accent-color:var(--acc)}
@@ -78,6 +82,7 @@ details input{width:100%;accent-color:var(--acc)}
 </head>
 <body>
 <div id="start"><h1>Looper</h1><p>Grabá guitarra y bajo por capas, siempre en tempo. Usá auriculares para que el click no entre al micrófono.</p><button id="go">Tocá para empezar</button><p id="msg"></p></div>
+<div id="cd" hidden aria-live="assertive"><span id="cdt"></span><b id="cdn"></b></div>
 <main id="app" hidden>
 <div class="top"><b>Looper</b><div class="meter" title="Nivel de entrada"><i id="lvl"></i></div></div>
 <section class="metro"><div id="pads"></div><div class="read"><b id="bar">Detenido</b><span id="tm"></span></div></section>
@@ -189,18 +194,32 @@ function recTrack(i){
  const t=tracks[i];
  if(rec&&rec.tr===t){rec=null;return}
  if(rec)return;
- geo();if(!T.run)start(S.count);
- const m=ctx.currentTime+.15;let b=T.t0;if(m>T.t0)b=T.t0+Math.ceil((m-T.t0)/T.loopDur)*T.loopDur;
+ geo();const fresh=!T.run;if(fresh)start(S.count);
+ const m=ctx.currentTime+.15;let b=T.t0;if(!fresh&&m>T.t0)b=T.t0+Math.ceil((m-T.t0)/T.loopDur)*T.loopDur;
  const M=Math.round(.15*sr),lat=Math.max(-M,Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0)+micLat+S.extra/1000)*sr));
  rec={tr:t,t:b,start:Math.round(b*sr)-M,base:M+lat,extra:S.extra,buf:new Float32Array(T.N+2*M+Math.max(0,lat))};
 }
 
+/* Cuenta regresiva grande antes de grabar */
+let cdKey='';
+function countdown(t){
+ let txt='',num='',go=false;
+ if(rec&&T.run){
+  const left=(rec.t-t)/T.bd;
+  if(left>0){const n=Math.ceil(left-1e-6);
+   if(left<=S.beats+.5){txt='Grabás '+rec.tr.name+' en';num=String(Math.min(n,S.beats))}
+   else{const bars=Math.ceil(n/S.beats);txt=`${rec.tr.name}: empieza a grabar en ${bars} ${bars>1?'compases':'compás'}`;num=''}}
+  else if(left>-.9){txt='Grabando '+rec.tr.name;num='¡Ya!';go=true}
+ }
+ const key=txt+'|'+num;if(key===cdKey)return;cdKey=key;
+ $('#cd').hidden=!txt;$('#cdt').textContent=txt;$('#cdn').textContent=num;$('#cdn').classList.toggle('go',go);
+}
 /* UI */
 const pads=[];
 function build(){
  const sb=$('#sb'),sg=$('#sr');
  sb.innerHTML=[2,3,4,5,6,7].map(n=>`<option value="${n}">${n} pulsos</option>`).join('');
- sg.innerHTML=[1,2,4,8].map(n=>`<option value="${n}">${n} ${n>1?'compases':'compás'}</option>`).join('');
+ sg.innerHTML=[1,2,4,8,12,16,24,32].map(n=>`<option value="${n}">${n} ${n>1?'compases':'compás'}</option>`).join('');
  sb.value=S.beats;sg.value=S.bars;sync();
  $('#tracks').innerHTML=tracks.map((t,i)=>`<div class="trk" style="--c:${t.color}"><button class="rb" data-i="${i}" aria-label="Grabar ${t.name}"></button>
  <div><div class="nm">${t.name}<small hidden>· tocá la onda para ajustar</small></div><div class="wf" role="button" tabindex="0" aria-label="Ajustar sincronía de ${t.name}"><canvas width="640" height="72"></canvas><i class="cur"></i></div></div>
@@ -222,11 +241,12 @@ function sync(){
  $('#tc').setAttribute('aria-pressed',S.count);$('#tk').setAttribute('aria-pressed',S.click);
  $('#pads').innerHTML='';pads.length=0;
  for(let i=0;i<S.beats;i++){const p=document.createElement('div');p.className='pad';$('#pads').appendChild(p);pads.push(p)}
- save();if(ctx)geo();
+ save();if(ctx)geo();if($('#hint'))lockUI();
 }
 function lockUI(){
  const l=locked();$('#ctl').classList.toggle('lock',l);
- $('#hint').textContent=l?'Tempo y compás fijos mientras haya pistas. Borrá todas para cambiarlos.':'Cada pista dura exactamente un loop. Grabá la primera y sumá el resto encima.';
+ const dur=Math.round(S.bars*S.beats*60/S.bpm);
+ $('#hint').textContent=l?`Tempo y compás fijos mientras haya pistas (loop de ${dur} s). Borrá todas para cambiarlos.`:`Cada pista dura un loop: ${dur} segundos. Grabá la primera y sumá el resto encima.`;
  ['bm','bp','bs','sb','sr'].forEach(id=>$('#'+id).disabled=l);
 }
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -310,7 +330,8 @@ function frame(){
   const bp=(t-T.s)/T.bd,n=Math.floor(bp),f=bp-n,bi=n%S.beats,cin=T.s+n*T.bd<T.t0-1e-6;
   pads.forEach((p,i)=>{p.style.setProperty('--f',i===bi?(1-f).toFixed(2):0);p.classList.toggle('cin',cin)});
   const cb=n-Math.round((T.t0-T.s)/T.bd);
-  $('#bar').textContent=cin?'Cuenta':`Compás ${Math.floor(cb/S.beats)%S.bars+1} de ${S.bars}`;
+  const cmp=`Compás ${Math.floor(cb/S.beats)%S.bars+1} de ${S.bars}`;
+  $('#bar').textContent=cin&&!rec?'Cuenta':rec&&t>=rec.t?'● Grabando · '+cmp:rec?'Preparado · '+cmp:cmp;
   $('#tm').textContent=`${S.bpm} bpm · ${S.beats}/4`;
  }else if(!T.run){pads.forEach(p=>p.style.setProperty('--f',0));$('#bar').textContent='Detenido';$('#tm').textContent=''}
  const pos=T.run&&t>=T.t0?((t-T.t0)%T.loopDur)/T.loopDur:0;
@@ -319,6 +340,7 @@ function frame(){
   if(st!==tr.st){tr.st=st;tr.rb.dataset.st=st}
   tr.cur.style.left=(pos*100)+'%';tr.cur.style.opacity=tr.buf||st?.8:0;
  });
+ countdown(t);
 }
 </script>
 </body>
