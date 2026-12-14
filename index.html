@@ -26,10 +26,9 @@ button{border:0;background:var(--pad);border-radius:12px;cursor:pointer;min-heig
 button:active{transform:scale(.96)}
 button:focus-visible,select:focus-visible,input:focus-visible,.wf:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px}
-.logo{width:28px;height:28px;flex:none}
+.wo{width:.62em;height:.62em;vertical-align:-.06em;margin:0 .01em 0 .02em;overflow:visible}
 /* inicio */
 #start{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:28px;background:var(--bg);z-index:5}
-#start .logo{width:80px;height:80px}
 #start h1{margin:0;font:300 54px/1 var(--disp);letter-spacing:-.02em}
 #start p{margin:0;color:var(--mut);max-width:30ch}
 #start .tip{font-size:13px}
@@ -116,10 +115,10 @@ details p{margin:8px 0 0}
 </style>
 </head>
 <body>
-<div id="start"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="none" stroke="var(--acc)" stroke-width="4"/><path d="M18.5 3.5l11-.8 1 15.5-11 .8z" fill="#e8d6a0" stroke="rgba(120,96,40,.35)"/></svg><h1>Looper</h1><p>Grabá guitarra y bajo por capas, siempre en tempo.</p><p class="tip">🎧 Usá auriculares para que el click no entre al micrófono</p><button id="go">Tocá para empezar</button><p id="msg"></p></div>
+<div id="start"><h1 aria-label="Looper">L<svg class="wo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="16" fill="none" stroke="var(--acc)" stroke-width="3.8"/><path d="M19.5 4.5l9-.7 1 13.5-9 .7z" fill="#e3cd8c" stroke="rgba(110,84,20,.55)" stroke-width="1"/></svg>oper</h1><p>Grabá guitarra y bajo por capas, siempre en tempo.</p><p class="tip">🎧 Usá auriculares para que el click no entre al micrófono</p><button id="go">Tocá para empezar</button><p id="msg"></p></div>
 <div id="cd" hidden aria-live="assertive"><span id="cdt"></span><b id="cdn"></b></div>
 <main id="app" hidden>
-<div class="top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="none" stroke="var(--acc)" stroke-width="4"/><path d="M18.5 3.5l11-.8 1 15.5-11 .8z" fill="#e8d6a0" stroke="rgba(120,96,40,.35)"/></svg><b>Looper</b><div class="meter" title="Nivel de entrada">MIC<span><i id="lvl"></i></span></div></div>
+<div class="top"><b aria-label="Looper">L<svg class="wo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="16" fill="none" stroke="var(--acc)" stroke-width="3.8"/><path d="M19.5 4.5l9-.7 1 13.5-9 .7z" fill="#e3cd8c" stroke="rgba(110,84,20,.55)" stroke-width="1"/></svg>oper</b><div class="meter" title="Nivel de entrada">MIC<span><i id="lvl"></i></span></div></div>
 <section class="metro card"><canvas id="ring" width="680" height="680" aria-label="Loop en círculo: cada anillo es una pista"></canvas><div id="pads" hidden></div><div class="read"><b id="bar">Detenido</b><span id="tm"></span></div></section>
 <section class="ctl card" id="ctl">
 <button id="bm" aria-label="Bajar tempo">−</button><div class="bpm"><span id="bpm">96</span><small>BPM</small></div><button id="bp" aria-label="Subir tempo">+</button>
