@@ -91,6 +91,30 @@ input[type=range]:disabled{opacity:.4}
 /* reproducir */
 .play{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;min-height:62px;border-radius:20px;background:var(--acc);color:var(--onacc);font-weight:500;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
 .play.on{background:var(--ink);color:var(--bg)}
+
+/* rediseño */
+#start .hero{width:min(58vw,220px);height:auto;margin-bottom:4px}
+#start .tip{display:flex;gap:8px;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink)}
+#start .hp{width:18px;height:18px;flex:none;color:var(--acc)}
+.ctl{grid-template-columns:auto 1fr auto;padding:14px 14px 16px}
+.ctl>button{width:48px;height:48px}
+.bpm{font-size:40px;font-weight:400;display:flex;align-items:baseline;justify-content:center;gap:6px}
+.bpm small{display:inline;margin:0}
+.tg{background:var(--pad);color:var(--mut);justify-content:flex-start;padding:0 14px}
+.tg::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid var(--mut);flex:none;box-sizing:border-box}
+.tg[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 14%,var(--panel));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.tg[aria-pressed=true]::before{border:0;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.trk{grid-template-columns:56px 1fr auto;align-items:start;padding:14px 12px 8px 18px;gap:4px 12px}
+.rb{width:56px;height:56px;margin-top:2px}
+.rb::after{inset:19px}.rb[data-st=rec]::after{inset:20px}
+.nm{font-size:17px;min-height:36px;margin-bottom:4px}
+.side{flex-direction:row;gap:6px;position:absolute;top:14px;right:12px}
+.trk>div:nth-child(2){grid-column:2/-1}
+.trk .nm{padding-right:92px}
+.side button{width:40px;height:36px;min-height:36px}
+.wf{height:52px}
+.trk .vol{grid-column:2/-1}
+.lbl{font-size:13px;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--ink);margin:10px 4px -4px}
 /* editor */
 .ed{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));padding:14px;display:grid;gap:12px}
 .edh{display:flex;justify-content:space-between;align-items:center}
@@ -115,7 +139,7 @@ details p{margin:8px 0 0}
 </style>
 </head>
 <body>
-<div id="start"><h1 aria-label="Looper">L<svg class="wo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="16" fill="none" stroke="var(--acc)" stroke-width="3.8"/><path d="M19.5 4.5l9-.7 1 13.5-9 .7z" fill="#e3cd8c" stroke="rgba(110,84,20,.55)" stroke-width="1"/></svg>oper</h1><p>Grabá guitarra y bajo por capas, siempre en tempo.</p><p class="tip">🎧 Usá auriculares para que el click no entre al micrófono</p><button id="go">Tocá para empezar</button><p id="msg"></p></div>
+<div id="start"><svg class="hero" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="9" stroke-linecap="round"><circle cx="100" cy="100" r="84" stroke="var(--line)"/><circle cx="100" cy="100" r="66" stroke="var(--line)"/><circle cx="100" cy="100" r="48" stroke="var(--line)"/><circle cx="100" cy="100" r="84" stroke="#e0603a" stroke-dasharray="330 600" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="66" stroke="#2f7fd6" stroke-dasharray="230 600" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="48" stroke="#b48a1e" stroke-dasharray="120 600" transform="rotate(-90 100 100)"/></g><path d="M94 6l14-1 2 46-14 1z" fill="#e3cd8c" stroke="rgba(110,84,20,.55)" stroke-width="1.5"/><circle cx="100" cy="100" r="22" fill="var(--acc)"/><path d="M95 91l14 9-14 9z" fill="var(--onacc)"/></svg><h1 aria-label="Looper">L<svg class="wo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="16" fill="none" stroke="var(--acc)" stroke-width="3.8"/><path d="M19.5 4.5l9-.7 1 13.5-9 .7z" fill="#e3cd8c" stroke="rgba(110,84,20,.55)" stroke-width="1"/></svg>oper</h1><p>Grabá guitarra y bajo por capas, siempre en tempo.</p><p class="tip"><svg class="hp" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Usá auriculares para que el click no entre al micrófono</p><button id="go">Tocá para empezar</button><p id="msg"></p></div>
 <div id="cd" hidden aria-live="assertive"><span id="cdt"></span><b id="cdn"></b></div>
 <main id="app" hidden>
 <div class="top"><b aria-label="Looper">L<svg class="wo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="16" fill="none" stroke="var(--acc)" stroke-width="3.8"/><path d="M19.5 4.5l9-.7 1 13.5-9 .7z" fill="#e3cd8c" stroke="rgba(110,84,20,.55)" stroke-width="1"/></svg>oper</b><div class="meter" title="Nivel de entrada">MIC<span><i id="lvl"></i></span></div></div>
